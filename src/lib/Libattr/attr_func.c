@@ -377,6 +377,8 @@ attrlist_create(char *aname, char *rname, int vsize)
 void
 free_attrlist(pbs_list_head *pattrlisthead)
 {
+	if (pattrlisthead == NULL || pattrlisthead->ll_next == NULL)
+		return;
 	free_svrattrl((svrattrl *) GET_NEXT(*pattrlisthead));
 }
 
