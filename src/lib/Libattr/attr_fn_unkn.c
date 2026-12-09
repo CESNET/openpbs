@@ -164,6 +164,7 @@ encode_unkn(const attribute *attr, pbs_list_head *phead, char *atname, char *rsn
 	svrattrl *pnew;
 	svrattrl *xprior = NULL;
 	int first = 1;
+	int count = 0;
 
 	if (!attr)
 		return (-2);
@@ -200,8 +201,10 @@ encode_unkn(const attribute *attr, pbs_list_head *phead, char *atname, char *rsn
 			(void) memcpy(pnew->al_value, plist->al_value,
 				      pnew->al_valln);
 		}
-		if (phead)
+		if (phead) {
 			append_link(phead, &pnew->al_link, pnew);
+			count++;
+		}
 		if (first) {
 			if (rtnl)
 				*rtnl = pnew;
@@ -214,6 +217,8 @@ encode_unkn(const attribute *attr, pbs_list_head *phead, char *atname, char *rsn
 
 		plist = (svrattrl *) GET_NEXT(plist->al_link);
 	}
+	if (phead)
+		return (count);
 	return (1);
 }
 
